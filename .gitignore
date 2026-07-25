@@ -1,0 +1,24 @@
+# Compiled provider binaries
+terraform-provider-soliconfig
+terraform-provider-soliconfig_v*
+*.exe
+
+# GoReleaser output
+/dist/
+
+# Go
+*.test
+*.out
+/vendor/
+
+# Terraform local state / plugins
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

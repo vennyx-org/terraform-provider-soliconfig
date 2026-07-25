@@ -23,7 +23,7 @@ func main() {
 	flag.Parse()
 
 	opts := providerserver.ServeOpts{
-		// Registry address; used by terraform to resolve source "soliconfig/soliconfig".
+		// Registry address; used by terraform to resolve source "vennyx-org/soliconfig".
 		Address: "registry.terraform.io/vennyx-org/soliconfig",
 		Debug:   debug,
 	}

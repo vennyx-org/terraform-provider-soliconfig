@@ -46,7 +46,7 @@ go build -o terraform-provider-soliconfig .
 ```hcl
 provider_installation {
   dev_overrides {
-    "soliconfig/soliconfig" = "/absolute/path/to/terraform-provider-soliconfig"
+    "vennyx-org/soliconfig" = "/absolute/path/to/terraform-provider-soliconfig"
   }
   direct {}
 }

@@ -88,7 +88,16 @@ func (p *soliconfigProvider) Configure(ctx context.Context, req provider.Configu
 		return
 	}
 
-	opts := []soliconfig.Option{}
+	// Identify the Terraform integration surface to the server: this User-Agent carries
+	// the "terraform-provider-soliconfig" marker the API gates on (Team+ tier gate, 402
+	// integration_requires_plan). The bare Go SDK User-Agent is appended for telemetry.
+	version := p.version
+	if version == "" {
+		version = "dev"
+	}
+	opts := []soliconfig.Option{
+		soliconfig.WithUserAgent("terraform-provider-soliconfig/" + version + " " + soliconfig.DefaultUserAgent),
+	}
 	if !config.Endpoint.IsNull() && !config.Endpoint.IsUnknown() && config.Endpoint.ValueString() != "" {
 		opts = append(opts, soliconfig.WithBaseURL(config.Endpoint.ValueString()))
 	}
